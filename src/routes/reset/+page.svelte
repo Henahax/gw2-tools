@@ -261,7 +261,7 @@
 		}
 	}
 
-	@media (max-width: 639px) {
+	@media (width < 40rem) {
 		.menu {
 			top: auto;
 			bottom: 0;
