@@ -124,7 +124,7 @@
 
 <dialog
 	bind:this={settingsDialog}
-	class="menu fixed inset-y-0 right-0 m-0 h-dvh max-h-dvh w-full max-w-md border-l p-0 shadow-lg"
+	class="menu fixed inset-y-0 right-0 m-0 h-dvh max-h-dvh w-full max-w-sm border-t p-0 shadow-lg sm:border-t-0 sm:border-l"
 	aria-labelledby="reset-settings-title"
 	onclick={closeSettingsOnBackdrop}
 >
@@ -220,13 +220,66 @@
 	}
 
 	.menu {
+		left: auto;
+		opacity: 0;
+		transform: translateX(100%);
 		border-color: var(--card-border-color);
 		background-color: var(--background-muted);
+		transition:
+			opacity 250ms ease,
+			transform 250ms ease,
+			display 0.25s allow-discrete,
+			overlay 0.25s allow-discrete;
 	}
 
 	.menu::backdrop {
-		background: rgb(0 0 0 / 55%);
+		background-color: transparent;
 		backdrop-filter: blur(2px);
+		transition:
+			background-color 0.25s ease-in-out,
+			display 0.25s allow-discrete,
+			overlay 0.25s allow-discrete;
+	}
+
+	.menu:open {
+		opacity: 1;
+		transform: translateX(0);
+	}
+
+	.menu:open::backdrop {
+		background-color: rgb(0 0 0 / 55%);
+	}
+
+	@starting-style {
+		.menu:open {
+			opacity: 0;
+			transform: translateX(100%);
+		}
+
+		.menu:open::backdrop {
+			background-color: transparent;
+		}
+	}
+
+	@media (width < 40rem) {
+		.menu {
+			top: auto;
+			bottom: 0;
+			max-width: none;
+			height: min(80dvh, 44rem);
+			max-height: 80dvh;
+			transform: translateY(100%);
+		}
+
+		.menu:open {
+			transform: translateY(0);
+		}
+
+		@starting-style {
+			.menu:open {
+				transform: translateY(100%);
+			}
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
