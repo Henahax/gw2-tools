@@ -1,7 +1,13 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import resetData from './reset.json';
-	import { Reset, type ResetInterval, type ResetIntervalData } from '#lib/reset/Reset.svelte.js';
+	import {
+		Reset,
+		type ResetCategory,
+		type ResetInterval,
+		type ResetIntervalData,
+		type ResetTask
+	} from '#lib/reset/Reset.svelte.js';
 	import {
 		getUTCTimeForStartOfNextDay,
 		getUTCTimeForStartOfNextWeek
@@ -76,6 +82,15 @@
 	function closeSettingsOnBackdrop(event: MouseEvent) {
 		if (event.target === event.currentTarget) closeSettings();
 	}
+
+	function matchesFilter(task: ResetTask) {
+		const search = filter.toLowerCase();
+		return (
+			task.name.toLowerCase().includes(search) ||
+			(task.location?.toLowerCase().includes(search) ?? false) ||
+			(task.description?.toLowerCase().includes(search) ?? false)
+		);
+	}
 </script>
 
 <div class="flex w-full flex-wrap items-center gap-8 self-center p-4 max-sm:flex-col">
@@ -148,33 +163,27 @@
 		</div>
 		<div class="min-h-0 flex-1 overflow-y-auto">
 			<div class="flex flex-col gap-4 p-4">
-				{#each reset.intervals.filter( (interval: ResetInterval) => interval.categories.some( (category) => category.tasks.some((task) => task.name
-											.toLowerCase()
-											.includes(filter.toLowerCase()) || (task.location && task.location
-												.toLowerCase()
-												.includes(filter.toLowerCase())) || (task.description && task.description
-												.toLowerCase()
-												.includes(filter.toLowerCase()))) ) ) as interval (interval.id)}
+				{#each reset.intervals.filter( (interval: ResetInterval) => interval.categories.some( (category) => category.tasks.some(matchesFilter) ) ) as interval (interval.id)}
 					<div>
 						<div class="text-lg font-bold">{interval.timer}</div>
 						<div class="flex flex-col gap-2">
-							{#each interval.categories.filter( (category) => category.tasks.some((task) => task.name
-												.toLowerCase()
-												.includes(filter.toLowerCase()) || (task.location && task.location
-													.toLowerCase()
-													.includes(filter.toLowerCase())) || (task.description && task.description
-													.toLowerCase()
-													.includes(filter.toLowerCase()))) ) as category: ResetCategory (category.id)}
-								<div>
-									<div class="font-semibold">{category.name}</div>
-									<div class="flex flex-col gap-2">
-										{#each category.tasks.filter((task) => task.name
-													.toLowerCase()
-													.includes(filter.toLowerCase()) || (task.location && task.location
-														.toLowerCase()
-														.includes(filter.toLowerCase())) || (task.description && task.description
-														.toLowerCase()
-														.includes(filter.toLowerCase()))) as task: ResetTask (task.id)}
+							{#each interval.categories.filter( (category: ResetCategory) => category.tasks.some(matchesFilter) ) as category (category.id)}
+								<details class="category-disclosure rounded" open={filter.length > 0}>
+									<summary
+										class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded px-1 font-semibold transition-colors hover:bg-slate-800"
+									>
+										<i
+											class="disclosure-icon fa-solid fa-caret-right text-sm transition-transform motion-reduce:transition-none"
+											aria-hidden="true"
+										></i>
+										<span class="min-w-0">{category.name}</span>
+										<span class="text-right text-xs font-normal text-neutral-400 tabular-nums">
+											{category.tasks.filter((task) => task.display).length}/{category.tasks.length}
+											<span class="sr-only">enabled</span>
+										</span>
+									</summary>
+									<div class="mt-2 flex flex-col gap-2">
+										{#each category.tasks.filter(matchesFilter) as task (task.id)}
 											<label
 												class="grid grid-cols-[auto_auto_1fr] items-center gap-2 hover:brightness-125"
 											>
@@ -186,7 +195,7 @@
 												<img
 													class="size-6 rounded"
 													src={task.icon}
-									alt=""
+													alt=""
 													loading="lazy"
 													decoding="async"
 												/>
@@ -197,14 +206,14 @@
 													{:else if task.location}
 														<div class="flex items-center gap-1.5 text-xs text-neutral-400">
 															<i class="fa-solid fa-location-dot"></i>
-										{task.location}
-									</div>
-								{/if}
-							</div>
+															{task.location}
+														</div>
+													{/if}
+												</div>
 											</label>
 										{/each}
 									</div>
-								</div>
+								</details>
 							{/each}
 						</div>
 					</div>
@@ -230,6 +239,14 @@
 			transform 250ms ease,
 			display 0.25s allow-discrete,
 			overlay 0.25s allow-discrete;
+	}
+
+	.category-disclosure > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.category-disclosure[open] > summary > .disclosure-icon {
+		transform: rotate(90deg);
 	}
 
 	.menu::backdrop {
