@@ -2,7 +2,11 @@
 	import { ResetTask, ResetCategory, ResetInterval } from '#lib/reset/Reset.svelte.js';
 	import EventTimer from '#lib/components/reset/EventTimer.svelte';
 
-	let { task, interval, category }: {
+	let {
+		task,
+		interval,
+		category
+	}: {
 		task: ResetTask;
 		category: ResetCategory;
 		interval: ResetInterval;
@@ -17,23 +21,22 @@
 
 <label class="col-span-full flex items-center gap-4 px-2 py-1.5 hover:brightness-125">
 	<input
-		class:opacity-50={task.checked}
+		class={{ 'opacity-50': task.checked }}
 		type="checkbox"
 		id={task.id}
 		bind:checked={task.checked}
 		onchange={(e) => task.setChecked(e.currentTarget.checked, interval, category)}
 	/>
 	<img
-		class="size-8 self-center justify-self-center rounded"
-		class:opacity-50={task.checked}
+		class={['size-8 self-center justify-self-center rounded', { 'opacity-50': task.checked }]}
 		src={task.icon}
 		alt={task.description}
 	/>
 	<div class="flex grow flex-col gap-0.5">
-		<div class="text-xs" class:line-through={task.checked} class:opacity-50={task.checked}>
+		<div class={['text-xs', { 'line-through opacity-50': task.checked }]}>
 			{task.name}
 		</div>
-		<div class="subtitle flex flex-col text-xs" class:opacity-50={task.checked}>
+		<div class={['subtitle flex flex-col text-xs', { 'opacity-50': task.checked }]}>
 			{#if task.location}
 				<div class="flex items-center gap-1.5">
 					<i class="fa-solid fa-location-dot"></i>
@@ -53,14 +56,14 @@
 			{/if}
 		{/if}
 
-		<div class="flex items-center gap-0.5" class:opacity-50={task.checked}>
+		<div class={['flex items-center gap-0.5', { 'opacity-50': task.checked }]}>
 			{#if task.link}
 				<a
 					class="text-xs transition ease-in-out"
 					href={task.link}
 					target="_blank"
+					rel="external noopener noreferrer"
 					title="open info link"
-					rel="noopener noreferrer"
 					aria-label="open info link"
 				>
 					<i class="fa-solid fa-circle-info"></i>

@@ -22,7 +22,7 @@
 		<div></div>
 		<div>description</div>
 	</div>
-	{#each magicfind.categories as category: MagicFindCategory}
+	{#each magicfind.categories as category (category.id)}
 		<div class="collapsible col-span-full grid grid-cols-subgrid divide-y divide-slate-700">
 			<button
 				class="collapsible-header col-span-full flex gap-4 px-3.5 py-1 text-left font-bold max-sm:py-2"
@@ -41,10 +41,12 @@
 				</div>
 			</button>
 			<div
-				class="collapsible-content col-span-full grid grid-cols-subgrid items-center divide-y divide-slate-700"
-				class:closed={!category.open}
+				class={[
+					'collapsible-content col-span-full grid grid-cols-subgrid items-center divide-y divide-slate-700',
+					{ closed: !category.open }
+				]}
 			>
-				{#each category.items as item: MagicFindItem}
+				{#each category.items as item (item.id ?? item.names.map((name) => name.link).join('|'))}
 					<label class="col-span-full grid grid-cols-subgrid items-center p-2">
 						{#if item instanceof MagicFindItemSelect}
 							<select
@@ -56,7 +58,7 @@
 									item.setSelected(parseInt(target.value));
 								}}
 							>
-								{#each item.options as option}
+								{#each item.options as option (option.value)}
 									<option class="text-right" value={option.value}>
 										{option.description}
 									</option>
@@ -104,14 +106,16 @@
 							<div class="text-right">{item.value}</div>
 						{/if}
 						<div class="flex flex-wrap">
-							{#each item.icons as icon}
+							{#each item.icons as icon (icon)}
 								<img class="size-8" src={icon} alt="" />
 							{/each}
 						</div>
 						<div class="flex flex-col">
 							<div class="flex flex-wrap gap-x-2 font-bold">
-								{#each item.names as name}
-									<a href={name.link} target="_blank" rel="noopener noreferrer">{name.name}</a>
+								{#each item.names as name (name.link)}
+									<a href={name.link} target="_blank" rel="external noopener noreferrer">
+										{name.name}
+									</a>
 								{/each}
 							</div>
 							<div>{item.description}</div>
@@ -134,9 +138,6 @@
 </div>
 
 <style>
-	.magicfind {
-	}
-
 	.magicfind-head,
 	.magicfind-foot {
 		background-color: var(--background);
@@ -150,10 +151,5 @@
 	.magicfind a:hover {
 		text-decoration: underline;
 		color: var(--foreground);
-	}
-
-	.magicfind,
-	.magicfind-head,
-	.magicfind-foot {
 	}
 </style>
