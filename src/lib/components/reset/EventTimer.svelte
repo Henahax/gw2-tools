@@ -90,7 +90,9 @@
 	function readSavedAlerts(): string[] {
 		try {
 			const value: unknown = JSON.parse(window.localStorage.getItem(ALERT_STORAGE_KEY) ?? '[]');
-			return Array.isArray(value) ? value.filter((key): key is string => typeof key === 'string') : [];
+			return Array.isArray(value)
+				? value.filter((key): key is string => typeof key === 'string')
+				: [];
 		} catch {
 			return [];
 		}
@@ -228,8 +230,7 @@
 	<Timer targetTime={nextEventTime} {add} {duration} {numbersShown} soonTime={SOON_TIME_MS} />
 	<button
 		type="button"
-		class="hover:brightness-125"
-		class:text-yellow-500={alertEnabled}
+		class={['hover:brightness-125', { 'text-yellow-500': alertEnabled }]}
 		style:color={!alertEnabled ? 'var(--foreground-muted)' : undefined}
 		aria-label={alertEnabled ? 'Disable timer alert' : 'Enable timer alert'}
 		aria-pressed={alertEnabled}
