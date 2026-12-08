@@ -139,7 +139,7 @@
 
 <dialog
 	bind:this={settingsDialog}
-	class="menu fixed inset-y-0 right-0 m-0 h-dvh max-h-dvh w-full max-w-sm border-t p-0 shadow-lg sm:border-t-0 sm:border-l"
+	class="menu fixed inset-y-0 right-0 m-0 h-dvh max-h-dvh w-full max-w-sm overflow-hidden border-t p-0 shadow-lg sm:border-t-0 sm:border-l"
 	aria-labelledby="reset-settings-title"
 	onclick={closeSettingsOnBackdrop}
 >
