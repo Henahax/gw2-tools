@@ -5,7 +5,7 @@ COPY package*.json ./
 RUN npm ci
 
 COPY . .
-RUN npm run build
+RUN NODE_ENV=production npm run build
 
 FROM node:24-alpine AS runtime
 WORKDIR /app
