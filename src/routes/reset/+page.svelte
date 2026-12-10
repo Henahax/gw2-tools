@@ -23,6 +23,7 @@
 	let clock = $state({ now: Date.now(), reloading: false });
 	setResetClock(clock);
 	let settingsDialog = $state<HTMLDialogElement | null>(null);
+	let filterInput: HTMLInputElement | null = null;
 	let filter = $state('');
 
 	// Keep the shared clock in sync for all timers.
@@ -73,6 +74,7 @@
 
 	function openSettings() {
 		settingsDialog?.showModal();
+		filterInput?.focus();
 	}
 
 	function closeSettings() {
@@ -158,7 +160,7 @@
 			</div>
 			<label class="grid gap-1 text-sm">
 				<span>Search tasks</span>
-				<input class="w-full" type="search" bind:value={filter} />
+				<input bind:this={filterInput} class="w-full" type="search" bind:value={filter} />
 			</label>
 		</div>
 		<div class="min-h-0 flex-1 overflow-y-auto">
