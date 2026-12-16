@@ -1795,6 +1795,28 @@
 						}
 					}
 				]
+			},
+			{
+				"id": "pvp",
+				"name": "PvP",
+				"tasks": [
+					{
+						"id": "daily-tournaments",
+						"name": "Daily Tournaments",
+						"description": "Automated Tournaments",
+						"icon": "https://wiki.guildwars2.com/images/8/8b/Balthazar_Statue.png",
+						"link": "https://wiki.guildwars2.com/wiki/Automated_Tournaments#Daily_tournaments",
+						"timer": {
+							"duration": [0, 15],
+							"times": [
+								[11, 45, "Balthazar's Braw"],
+								[14, 45, "Grenth's Game"],
+								[17, 45, "Melandru's Matchup"],
+								[20, 45, "Lyssa's Legions"]
+							]
+						}
+					}
+				]
 			}
 		]
 	}
