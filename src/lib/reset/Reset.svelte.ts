@@ -121,6 +121,7 @@ export class ResetCategory {
 	readonly id: string;
 	readonly name: string;
 	open = $state(true);
+	settingsOpen = $state(false);
 	tasks = $state<ResetTask[]>([]);
 
 	constructor(id: string = '', name: string = '') {
