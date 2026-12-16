@@ -93,6 +93,17 @@
 			(task.description?.toLowerCase().includes(search) ?? false)
 		);
 	}
+
+	function updateFilter(value: string) {
+		filter = value;
+		if (!value) return;
+
+		for (const interval of reset.intervals) {
+			for (const category of interval.categories) {
+				if (category.tasks.some(matchesFilter)) category.settingsOpen = true;
+			}
+		}
+	}
 </script>
 
 <div class="flex w-full flex-wrap items-center gap-8 self-center p-4 max-sm:flex-col">
@@ -160,7 +171,13 @@
 			</div>
 			<label class="grid gap-1 text-sm">
 				<span>Search tasks</span>
-				<input bind:this={filterInput} class="w-full" type="search" bind:value={filter} />
+				<input
+					bind:this={filterInput}
+					class="w-full"
+					type="search"
+					value={filter}
+					oninput={(event) => updateFilter(event.currentTarget.value)}
+				/>
 			</label>
 		</div>
 		<div class="min-h-0 flex-1 overflow-y-auto">
@@ -170,7 +187,7 @@
 						<div class="text-lg font-bold">{interval.timer}</div>
 						<div class="flex flex-col gap-2">
 							{#each interval.categories.filter( (category: ResetCategory) => category.tasks.some(matchesFilter) ) as category (category.id)}
-								<details class="category-disclosure rounded" open={filter.length > 0}>
+								<details class="category-disclosure rounded" bind:open={category.settingsOpen}>
 									<summary
 										class="grid cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded px-1 font-semibold transition-colors hover:bg-slate-800"
 									>
