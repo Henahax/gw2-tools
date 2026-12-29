@@ -46,7 +46,7 @@
 					{ closed: !category.open }
 				]}
 			>
-				{#each category.items as item (item.id ?? item.names.map((name) => name.link).join('|'))}
+				{#each category.items as item (item.id || item.names.map((name) => name.link).join('|'))}
 					<label class="col-span-full grid grid-cols-subgrid items-center p-2">
 						{#if item instanceof MagicFindItemSelect}
 							<select
