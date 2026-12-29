@@ -1801,19 +1801,39 @@
 				"name": "PvP",
 				"tasks": [
 					{
-						"id": "daily-tournaments",
-						"name": "Daily Tournaments",
+						"id": "daily-tournaments-eu",
+						"name": "Daily Tournaments (EU)",
 						"description": "Automated Tournaments",
 						"icon": "https://wiki.guildwars2.com/images/8/8b/Balthazar_Statue.png",
 						"link": "https://wiki.guildwars2.com/wiki/Automated_Tournaments#Daily_tournaments",
 						"timer": {
 							"duration": [0, 15],
 							"times": [
-								[11, 45, "Balthazar's Braw"],
-								[14, 45, "Grenth's Game"],
-								[17, 45, "Melandru's Matchup"],
-								[20, 45, "Lyssa's Legions"],
-								[35, 45, "Balthazar's Braw"]
+								[12, 0, "Balthazar's Brawl"],
+								[15, 0, "Grenth's Game"],
+								[18, 0, "Melandru's Matchup"],
+								[21, 0, "Lyssa's Legions"],
+								[36, 0, "Balthazar's Brawl"]
+							]
+						}
+					},
+					{
+						"id": "daily-tournaments-na",
+						"name": "Daily Tournaments (NA)",
+						"description": "Automated Tournaments",
+						"icon": "https://wiki.guildwars2.com/images/8/8b/Balthazar_Statue.png",
+						"link": "https://wiki.guildwars2.com/wiki/Automated_Tournaments#Daily_tournaments",
+						"timer": {
+							"duration": [0, 15],
+							"times": [
+								[0, 0, "Grenth's Game"],
+								[3, 0, "Melandru's Matchup"],
+								[9, 0, "Lyssa's Legions"],
+								[21, 0, "Balthazar's Brawl"],
+								[24, 0, "Grenth's Game"],
+								[27, 0, "Melandru's Matchup"],
+								[33, 0, "Lyssa's Legions"],
+								[45, 0, "Balthazar's Brawl"]
 							]
 						}
 					}
