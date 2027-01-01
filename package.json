@@ -21,7 +21,6 @@
 		"@sveltejs/load-config": "^0.2.2",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
 		"@tailwindcss/forms": "^0.5.11",
-		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.3",
 		"@types/node": "^22.20.1",
 		"eslint": "^9.39.5",
@@ -46,11 +45,6 @@
 		"@oslojs/encoding": "^1.1.0",
 		"cookie": "^1.1.1",
 		"dotenv": "^17.4.2"
-	},
-	"overrides": {
-		"eslint-scope": "7.2.2",
-		"esbuild": "0.25.12",
-		"postcss-selector-parser": "7.1.6"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
